@@ -11,6 +11,8 @@
 - **For assistants:** `https://miorail.xyz/mcp/still`, read-only, no sign-in
 - **Licence:** AGPL-3.0-only · **Security bugs:** report them privately, as [SECURITY.md](SECURITY.md) says, never as a public issue
 
+**Open core.** This repository is Still's open core: the loan limits, the review and simulation of every loan's calls, the engine that reads a wallet, and Still's contracts. Newer features run on miorail.xyz first; some are published here later.
+
 Offered only in eligible jurisdictions: not to US persons, and not in the United States, Cuba, Iran, North Korea, Syria, Crimea or the so-called Donetsk and Luhansk People's Republics. A loan creates debt, and its collateral can be liquidated.
 
 ## What Still does
