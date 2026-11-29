@@ -35,3 +35,7 @@ frontend-screenshot.png
 
 # Design notes are retained locally and in the private deployment repository.
 /docs/STILL.md
+
+# Foundry's build output: `forge build` writes it again.
+contracts/out/
+contracts/cache/
