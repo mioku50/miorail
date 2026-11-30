@@ -1,23 +1,23 @@
-# Still · Miorail
+# Stills · Miorail
 
-> **Still: spend without selling.** Borrow USDC against your tokenized stocks, bitcoin, ether and gold on Base, keep them, and sign every step in your own wallet.
+> **Stills: spend without selling.** Borrow USDC against your tokenized stocks, bitcoin, ether and gold on Base, keep them, and sign every step in your own wallet.
 
-![Still: spend without selling](artifacts/interface/public/og-still.png)
+![Stills: spend without selling](artifacts/interface/public/og-still.png)
 
 - **Try it:** [miorail.xyz](https://miorail.xyz). Check any Base wallet without signing in: `https://miorail.xyz/w/<address or name>`.
-- **Live on Base mainnet** (`8453`). Loans live directly in **Aave V4** and **Morpho Blue**, recorded under your own wallet — Still deploys no lending, vault, or proxy contracts and never holds your collateral or borrowed USDC.
-- **Verified Still contracts on Base:** [`StillAgents.sol`](contracts/src/StillAgents.sol) (soulbound Agent NFT) and [`StillGifts.sol`](contracts/src/StillGifts.sol) (project-funded tokenized-stock gift claims) — both **exact matches** on Sourcify; see [Still contracts on Base](#still-contracts-on-base).
+- **Live on Base mainnet** (`8453`). Loans live directly in **Aave V4** and **Morpho Blue**, recorded under your own wallet — Stills deploys no lending, vault, or proxy contracts and never holds your collateral or borrowed USDC.
+- **Verified Stills contracts on Base:** [`StillAgents.sol`](contracts/src/StillAgents.sol) (soulbound Agent NFT) and [`StillGifts.sol`](contracts/src/StillGifts.sol) (project-funded tokenized-stock gift claims) — both **exact matches** on Sourcify; see [Stills contracts on Base](#still-contracts-on-base).
 - **Read the rules first:** [Loan safety](https://miorail.xyz/safety) · the terms as JSON: [`/api/public/still/terms`](https://miorail.xyz/api/public/still/terms)
 - **For assistants:** `https://miorail.xyz/mcp/still`, read-only, no sign-in
 - **Licence:** AGPL-3.0-only · **Security bugs:** report them privately, as [SECURITY.md](SECURITY.md) says, never as a public issue
 
-**Open core.** This repository is Still's open core: the loan limits, the review and simulation of every loan's calls, the engine that reads a wallet, and Still's contracts. Newer features run on miorail.xyz first; some are published here later.
+**Open core.** This repository is Stills' open core: the loan limits, the review and simulation of every loan's calls, the engine that reads a wallet, and Stills' contracts. Newer features run on miorail.xyz first; some are published here later.
 
 Offered only in eligible jurisdictions: not to US persons, and not in the United States, Cuba, Iran, North Korea, Syria, Crimea or the so-called Donetsk and Luhansk People's Republics. A loan creates debt, and its collateral can be liquidated.
 
-## What Still does
+## What Stills does
 
-Still turns what a Base wallet holds into a USDC credit line, without selling it.
+Stills turns what a Base wallet holds into a USDC credit line, without selling it.
 
 | Collateral | Where the loan lives |
 | --- | --- |
@@ -29,38 +29,38 @@ Still turns what a Base wallet holds into a USDC credit line, without selling it
 ```text
 your wallet ── signs ──▶ Aave V4 / Morpho Blue on Base      the loan, recorded under your wallet
      ▲
-     │  exact calls: decoded, simulated on a fresh block, Still's limit checked
-Still server ── reads Base at one block, prepares and reviews unsigned loan calls
+     │  exact calls: decoded, simulated on a fresh block, Stills' limit checked
+Stills server ── reads Base at one block, prepares and reviews unsigned loan calls
 ```
 
 - **Home** reads the wallet at one Base block and says, in dollars, how much it could borrow and how safe its loans are. A read that failed is called unread, never shown as zero.
-- **Get money** (`/borrow`) takes the collateral and the amount you choose, prepares the exact calls, simulates them, and enforces Still's limit on the server before your wallet opens.
+- **Get money** (`/borrow`) takes the collateral and the amount you choose, prepares the exact calls, simulates them, and enforces Stills' limit on the server before your wallet opens.
 - **Repay** (`/repay`) pays an exact amount or all of it, and can take the collateral back in the same review.
 - **Spend** (`/spend`) shows what a loan could pay for at Bitrefill (eSIMs, phone top-ups, gift cards), priced in USDC, and pays one invoice of up to 210 USDC: with a loan in the same transaction (or in steps, for a wallet that cannot batch calls), or from USDC already in the wallet.
-- **Agent** (`/agent`) answers questions about your own wallet. A what-if ("what if NVDA falls 30%?") is the engine's arithmetic, not a model's guess. It never signs or sends. A wallet can also mint one soulbound Still Agent NFT on Base ([`StillAgents.sol`](contracts/src/StillAgents.sol)) and connect its own Telegram bot, which answers the same questions with the same engine, links straight to Still's review screen, and carries Still's notices about that wallet.
-- **Still Gifts** (`/gifts`) distributes project-funded pieces of tokenized stocks for real actions on Still, claimed onchain by the recipient's own wallet through [`StillGifts.sol`](contracts/src/StillGifts.sol) using server-signed EIP-712 vouchers.
+- **Agent** (`/agent`) answers questions about your own wallet. A what-if ("what if NVDA falls 30%?") is the engine's arithmetic, not a model's guess. It never signs or sends. A wallet can also mint one soulbound Stills Agent NFT on Base ([`StillAgents.sol`](contracts/src/StillAgents.sol)) and connect its own Telegram bot, which answers the same questions with the same engine, links straight to Stills' review screen, and carries Stills' notices about that wallet.
+- **Stills Gifts** (`/gifts`) distributes project-funded pieces of tokenized stocks for real actions on Stills, claimed onchain by the recipient's own wallet through [`StillGifts.sol`](contracts/src/StillGifts.sol) using server-signed EIP-712 vouchers.
 - **Alerts:** a connected Telegram chat is told when a loan's margin falls below 37.5%, below 20%, and when it can be liquidated.
 
-Your own wallet signs every step: Base Account, Coinbase Wallet, MetaMask, Rabby, or any wallet through WalletConnect. A wallet that cannot send a batch gets the same loan in steps, one transaction each, and the server reads each landed step from Base before it asks for the next. Still adds no fee to a loan or a repayment, and every Still loan transaction carries its ERC-8021 Builder Code.
+Your own wallet signs every step: Base Account, Coinbase Wallet, MetaMask, Rabby, or any wallet through WalletConnect. A wallet that cannot send a batch gets the same loan in steps, one transaction each, and the server reads each landed step from Base before it asks for the next. Stills adds no fee to a loan or a repayment, and every Stills loan transaction carries its ERC-8021 Builder Code.
 
 A shared link previews as its own card: `/w/<wallet>` as that wallet's check, and a confirmed purchase as the product, its price, the collateral and the protocol, never the wallet.
 
-## How Still sets a limit
+## How Stills sets a limit
 
 1. It reads each asset's collateral factor from the protocol itself, at one Base block.
-2. It lends at **50%** of that factor. At Still's full limit, a new loan's collateral can lose about half its value before liquidation can start; interest narrows that over time.
+2. It lends at **50%** of that factor. At Stills' full limit, a new loan's collateral can lose about half its value before liquidation can start; interest narrows that over time.
 3. For a stock it lends at **40%** while Wall Street is closed (weekends and market holidays, by a reviewed calendar) and from the day before a company's earnings report to the evening after it, when a price can gap. A new loan counts at 40% from ten minutes before either window begins, since it lands inside it. An earnings calendar that cannot be read, or that leaves a stock out, counts that stock at 40%.
-4. A stock whose reference price has gone more than 25 hours of open market without an update also counts at 40%, until a new price arrives. So does a stock whose price time cannot be read: Still cannot know that price is fresh.
+4. A stock whose reference price has gone more than 25 hours of open market without an update also counts at 40%, until a new price arrives. So does a stock whose price time cannot be read: Stills cannot know that price is fresh.
 5. It leaves 0.0005 ETH in the wallet for network fees and never counts it.
 6. The server refuses a loan above that limit, whatever the screen sent.
 
-The terms are versioned and live in [`lib/still-engine/src/policy.ts`](lib/still-engine/src/policy.ts). Still's limit is not a recommendation to borrow.
+The terms are versioned and live in [`lib/still-engine/src/policy.ts`](lib/still-engine/src/policy.ts). Stills' limit is not a recommendation to borrow.
 
-## Who Still is for
+## Who Stills is for
 
-Coinbase's tokenized stocks are available only to persons in eligible jurisdictions outside the United States, and Still follows that. Before the server hands out the calls of a new loan, a Spend purchase or a stock buy, or makes a new Still Agent, it reads which country the connection comes from by its IP address ([IP geolocation by DB-IP](https://db-ip.com)) and refuses the United States and its territories, and Cuba, Iran, North Korea and Syria, which are under comprehensive US sanctions. An address it cannot place is refused too.
+Coinbase's tokenized stocks are available only to persons in eligible jurisdictions outside the United States, and Stills follows that. Before the server hands out the calls of a new loan, a Spend purchase or a stock buy, or makes a new Stills Agent, it reads which country the connection comes from by its IP address ([IP geolocation by DB-IP](https://db-ip.com)) and refuses the United States and its territories, and Cuba, Iran, North Korea and Syria, which are under comprehensive US sanctions. An address it cannot place is refused too.
 
-One exception, and what it rests on: when DB-IP places an address in the United States or a territory but a regional internet registry other than ARIN holds its block, Still asks that registry's own record of the network (RDAP). A network the registry records in a country Still is offered in is not refused for its address, and the person confirms as from anywhere else. That record is where the network's holder says it is, which is not proof of where a connection comes from: it is there because DB-IP's data lags blocks that moved from ARIN to another registry (a Frankfurt VPN exit read as American on 2026-11-15). No record, no answer, or a record in a refused place refuses as before, and a sanctioned country is never reopened this way.
+One exception, and what it rests on: when DB-IP places an address in the United States or a territory but a regional internet registry other than ARIN holds its block, Stills asks that registry's own record of the network (RDAP). A network the registry records in a country Stills is offered in is not refused for its address, and the person confirms as from anywhere else. That record is where the network's holder says it is, which is not proof of where a connection comes from: it is there because DB-IP's data lags blocks that moved from ARIN to another registry (a Frankfurt VPN exit read as American on 2026-11-15). No record, no answer, or a record in a refused place refuses as before, and a sanctioned country is never reopened this way.
 
 Everyone confirms once per sign-in: "I am not a U.S. person, and I am not currently located in the United States, Cuba, Iran, North Korea, Syria, Crimea, or the so-called Donetsk or Luhansk People's Republics." A US citizen abroad is a US person, and no IP address says so. An IP address cannot tell those three regions apart from the rest of Ukraine, so for them the sentence is the check. A link an assistant prepares is checked when the person opens it in their own browser.
 
@@ -70,50 +70,50 @@ What closes a position is never blocked: from anywhere, a wallet can repay its l
 
 Nothing here needs an account or a key:
 
-- Still's terms in force now, with the windows open now and each stock's next earnings date: [miorail.xyz/api/public/still/terms](https://miorail.xyz/api/public/still/terms)
+- Stills' terms in force now, with the windows open now and each stock's next earnings date: [miorail.xyz/api/public/still/terms](https://miorail.xyz/api/public/still/terms)
 - The public check of any Base wallet: `https://miorail.xyz/w/<address or name>`
-- How Still keeps a loan safe, for people: [miorail.xyz/safety](https://miorail.xyz/safety)
+- How Stills keeps a loan safe, for people: [miorail.xyz/safety](https://miorail.xyz/safety)
 - The same reads from an assistant: add `https://miorail.xyz/mcp/still` as a connector in Claude, ChatGPT, Grok or Cursor
 
 Every answer names the Base block it was read at, so anyone can read the same contracts at that block and compare.
 
-## Why borrow through Still, and not from Aave or Morpho directly
+## Why borrow through Stills, and not from Aave or Morpho directly
 
-Still is not a lender. It never holds collateral or USDC, and it adds no fee to a loan or a repayment. A Still loan *is* an Aave V4 or Morpho loan: the wallet supplies its collateral and borrows directly from the protocol, and the position is recorded there, under that wallet, where the protocol's own app can manage it as well.
+Stills is not a lender. It never holds collateral or USDC, and it adds no fee to a loan or a repayment. A Stills loan *is* an Aave V4 or Morpho loan: the wallet supplies its collateral and borrows directly from the protocol, and the position is recorded there, under that wallet, where the protocol's own app can manage it as well.
 
 So the real question is what the layer on top adds, because it has to earn the risk it brings. Today it adds four things.
 
-1. **A limit that knows it is lending against stocks.** A protocol's collateral factor is the same at every hour of the week; a stock's risk is not. While Wall Street is closed, on weekends and market holidays, the token keeps trading on Base but its reference price stands still, and the next session can open with a gap. Around a company's earnings report the price can jump either way. Still lends at 50% of the protocol's own factor, and at 40% for a stock while the market is closed, around that company's report, while its price feed has stopped refreshing, or while its price time cannot be read. Borrowing the protocol's full maximum, the smallest fall in price can start liquidation. Borrowing Still's full limit, the collateral can fall 50% before it can, or 60% in those windows. That margin is protection the protocol itself does not give.
+1. **A limit that knows it is lending against stocks.** A protocol's collateral factor is the same at every hour of the week; a stock's risk is not. While Wall Street is closed, on weekends and market holidays, the token keeps trading on Base but its reference price stands still, and the next session can open with a gap. Around a company's earnings report the price can jump either way. Stills lends at 50% of the protocol's own factor, and at 40% for a stock while the market is closed, around that company's report, while its price feed has stopped refreshing, or while its price time cannot be read. Borrowing the protocol's full maximum, the smallest fall in price can start liquidation. Borrowing Stills' full limit, the collateral can fall 50% before it can, or 60% in those windows. That margin is protection the protocol itself does not give.
 2. **One answer to "how much can I borrow?"** Every stock and crypto asset in the wallet is counted together, in dollars and plain words, read at one Base block. A read that failed is said to be unread, never shown as zero.
-3. **A check before anything is signed.** Every loan is simulated on a fresh block before the wallet opens, every call is decoded, and the amounts are exact. The server enforces Still's share, and on Morpho the wallet calls Morpho Blue itself, so nothing is authorized to act for it.
-4. **Company after the loan.** The Agent answers what-ifs with the engine's arithmetic. Still also shows which dividends reach the token and keeps track of the stock market's hours, and a connected Telegram chat is told, once per step, when a loan's margin falls below 37.5%, below 20%, and when it can be liquidated.
+3. **A check before anything is signed.** Every loan is simulated on a fresh block before the wallet opens, every call is decoded, and the amounts are exact. The server enforces Stills' share, and on Morpho the wallet calls Morpho Blue itself, so nothing is authorized to act for it.
+4. **Company after the loan.** The Agent answers what-ifs with the engine's arithmetic. Stills also shows which dividends reach the token and keeps track of the stock market's hours, and a connected Telegram chat is told, once per step, when a loan's margin falls below 37.5%, below 20%, and when it can be liquidated.
 
-Get money shows the first point as numbers before the amount is chosen: the protocol's own limit beside Still's, how far the collateral could fall at each, and, when a stock counts lower, why and until when.
+Get money shows the first point as numbers before the amount is chosen: the protocol's own limit beside Stills', how far the collateral could fall at each, and, when a stock counts lower, why and until when.
 
-Someone at home in Aave or Morpho gains little from this. Still is for people who hold tokenized stocks, are not DeFi specialists, and want to borrow against their shares without selling them.
+Someone at home in Aave or Morpho gains little from this. Stills is for people who hold tokenized stocks, are not DeFi specialists, and want to borrow against their shares without selling them.
 
-## What Still does not protect you from
+## What Stills does not protect you from
 
-- **Liquidation.** Still's limit keeps a new loan far from it, not out of reach. A fall in price, interest over time or more borrowing can bring a loan to liquidation; liquidators act through the protocol, and Still cannot stop them.
-- **The protocols.** A Still loan is an Aave V4 or Morpho Blue position. Their contracts, oracles and rates apply; a loan that SPCXc covers also pays Aave's risk premium, up to 10% of the rate.
+- **Liquidation.** Stills' limit keeps a new loan far from it, not out of reach. A fall in price, interest over time or more borrowing can bring a loan to liquidation; liquidators act through the protocol, and Stills cannot stop them.
+- **The protocols.** A Stills loan is an Aave V4 or Morpho Blue position. Their contracts, oracles and rates apply; a loan that SPCXc covers also pays Aave's risk premium, up to 10% of the rate.
 - **Prices that stand still.** Stock reference prices hold while Wall Street is closed, and PAXG is priced by Chainlink XAU/USD, which holds while the gold market is closed. The next open can gap.
 - **An issuer's pause.** A stock's issuer, and the issuers of cbBTC and PAXG, can pause their token's transfers onchain. During a pause a loan can still be repaid, but its collateral cannot be taken back until transfers resume. On Aave a liquidation does not wait for that; on Morpho it waits too, and can follow at once when transfers resume. A new loan against a paused collateral is refused, and the review shows whether it is paused now. WETH cannot be paused.
-- **Your own approval.** Still shows you what a transaction does. If you sign it, it happens.
+- **Your own approval.** Stills shows you what a transaction does. If you sign it, it happens.
 - **A compromised wallet or device.** Nothing here helps if someone else controls the signer.
 
-## Still for assistants
+## Stills for assistants
 
 | Server | Sign-in | What it can do |
 | --- | --- | --- |
-| `https://miorail.xyz/mcp/still` | none | Still's terms, the public check of any Base wallet, what-ifs by Still's own engine, and what a loan could buy at Bitrefill. Read-only. |
-| `https://miorail.xyz/mcp` | none | Tokenized-stock evidence, B20 measurements and Still's terms. Read-only. |
-| `https://miorail.xyz/mcp/private` | OAuth 2.1 with your wallet | Every `/mcp` read and Still's Bitrefill reads, plus tools bound to the wallet that signed in: its own Still report, and review links for a loan, a repayment, a purchase, a stock buy or sale, or a swap. Another wallet's check and a what-if stay on `/mcp/still`. |
+| `https://miorail.xyz/mcp/still` | none | Stills' terms, the public check of any Base wallet, what-ifs by Stills' own engine, and what a loan could buy at Bitrefill. Read-only. |
+| `https://miorail.xyz/mcp` | none | Tokenized-stock evidence, B20 measurements and Stills' terms. Read-only. |
+| `https://miorail.xyz/mcp/private` | OAuth 2.1 with your wallet | Every `/mcp` read and Stills' Bitrefill reads, plus tools bound to the wallet that signed in: its own Stills report, and review links for a loan, a repayment, a purchase, a stock buy or sale, or a swap. Another wallet's check and a what-if stay on `/mcp/still`. |
 
-A tool that prepares an action returns a five-minute link to the same review page Get money opens, bound to your wallet. You review the action there and your wallet signs and submits the transaction. A loan, a repayment and a purchase it links are reviewed by the same server checks as Get money and Repay, Still's limit included. A chat that draws MCP Apps, as Claude does, shows that review as Still's card. Tool names, inputs and what each answer guarantees: [docs/MCP.md](docs/MCP.md).
+A tool that prepares an action returns a five-minute link to the same review page Get money opens, bound to your wallet. You review the action there and your wallet signs and submits the transaction. A loan, a repayment and a purchase it links are reviewed by the same server checks as Get money and Repay, Stills' limit included. A chat that draws MCP Apps, as Claude does, shows that review as Stills' card. Tool names, inputs and what each answer guarantees: [docs/MCP.md](docs/MCP.md).
 
 ## Miorail underneath
 
-Still is built on Miorail, which measures tokenized assets on Base before anyone acts on them.
+Stills is built on Miorail, which measures tokenized assets on Base before anyone acts on them.
 
 - **Stocks** (`/stocks`): Coinbase's tokenized stocks on Base (B20 tokens; other issuers were removed on 2026-11-18), each named by its exact contract. Miorail measures each exact address at one exact size: what a sale into USDC would return now, and its dividends.
 - **Swap AI** (`/routes`): describe a swap in words; Miorail compares the routes it supports, decodes the chosen route's calls against what you approve (routes whose calls Miorail writes itself, or cannot read in full, are simulated too), and your wallet signs it. Afterwards it reconciles what you expected with what landed.
@@ -122,7 +122,7 @@ One rule runs through all of it: **no data, no score.** A measurement that did n
 
 On a stock's card the two questions are kept apart: *is there an answer right now* (a router quote is open for about twenty seconds, and past that the card says `Price expired`) and *what that answer costs*, graded against the reviewed slippage policy, so a round trip that returns $0.94 on $1,000 is never drawn in the colour of a good market. Every absence says whose it is: `No cash route found` is the market, `This route source does not cover this token` is Miorail's coverage, `Venue declined to quote` is the venue's own rule, and `Our read failed` is ours. On 2026-09-04, measured at a $1,000 sale into USDC, 10 of the then 13 Coinbase representations held a cash route.
 
-In Coinbase Wallet (formerly Base App), Still opens as an ordinary web page in the in-app browser, and the wallet the app holds signs in place. Coinbase Wallet's mini apps were retired: the app lists Still through its Base Dashboard registration, which the page's `base:app_id` names. The manifest at `https://miorail.xyz/.well-known/farcaster.json` is for Farcaster, where it opens `https://miorail.xyz/` as a mini app.
+In Coinbase Wallet (formerly Base App), Stills opens as an ordinary web page in the in-app browser, and the wallet the app holds signs in place. Coinbase Wallet's mini apps were retired: the app lists Stills through its Base Dashboard registration, which the page's `base:app_id` names. The manifest at `https://miorail.xyz/.well-known/farcaster.json` is for Farcaster, where it opens `https://miorail.xyz/` as a mini app.
 
 ## Execution boundary
 
@@ -133,26 +133,26 @@ In Coinbase Wallet (formerly Base App), Still opens as an ordinary web page in t
 - Provider output is independently decoded and checked before wallet approval.
 - Receipt success alone is insufficient. A Route Proof reconciles expected and actual asset and position changes, and gas.
 - RPC URLs, secrets, approval URLs, paid response bodies and delivery secrets do not enter public evidence or rendered traces.
-- Before a tokenized-stock clearance is minted, the token's own onchain transfer policy is asked about that exact wallet, and a measured denial refuses. It is the issuer's own per-address rule; where Still is offered is a separate check, above.
+- Before a tokenized-stock clearance is minted, the token's own onchain transfer policy is asked about that exact wallet, and a measured denial refuses. It is the issuer's own per-address rule; where Stills is offered is a separate check, above.
 - An assistant can prepare a review. The person's wallet authorises and submits the transaction. For a tokenized-stock action, the server issues clearance in the person's own session after rechecking the terms. The clearance expires in minutes.
 - The public Builder Code travels as an optional `dataSuffix` capability on `wallet_sendCalls`. A wallet that does not name that capability gets the same ERC-8021 suffix appended to each call's data, which the contracts ignore; a call that already carries the code is never suffixed twice. Attribution never changes what a call does and never blocks a transaction.
 
 More in [docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md).
 
-## Still contracts on Base
+## Stills contracts on Base
 
-Still deploys **no lending, vault, or proxy contracts**. Every loan, repayment, collateral withdrawal, and swap goes directly from your wallet to **Aave V4**, **Morpho Blue**, or the quoted router on Base — Still never takes custody of user collateral or USDC.
+Stills deploys **no lending, vault, or proxy contracts**. Every loan, repayment, collateral withdrawal, and swap goes directly from your wallet to **Aave V4**, **Morpho Blue**, or the quoted router on Base — Stills never takes custody of user collateral or USDC.
 
-Still maintains only **two small, standalone contracts** on Base Mainnet (`8453`), compiled with `solc 0.8.24` (`via_ir = true`, `optimizer_runs = 200`). Sourcify verified both **creation and runtime bytecode as exact matches** against the exact source files in this repository:
+Stills maintains only **two small, standalone contracts** on Base Mainnet (`8453`), compiled with `solc 0.8.24` (`via_ir = true`, `optimizer_runs = 200`). Sourcify verified both **creation and runtime bytecode as exact matches** against the exact source files in this repository:
 
 | Contract | Purpose | Base Mainnet (`8453`) address | Verification | Tests |
 | --- | --- | --- | --- | --- |
-| [StillAgents.sol](contracts/src/StillAgents.sol) | Soulbound ERC-721 / ERC-5192 Still Agent NFT, one per wallet. | [`0x7D21311f43BdaaF1Adbe119f1b82d627dDe2F1C8`](https://basescan.org/address/0x7D21311f43BdaaF1Adbe119f1b82d627dDe2F1C8) | [Sourcify (exact match)](https://repo.sourcify.dev/8453/0x7D21311f43BdaaF1Adbe119f1b82d627dDe2F1C8) · [API](https://sourcify.dev/server/v2/contract/8453/0x7D21311f43BdaaF1Adbe119f1b82d627dDe2F1C8?fields=compilation) | [StillAgents.t.sol](contracts/test/StillAgents.t.sol) |
+| [StillAgents.sol](contracts/src/StillAgents.sol) | Soulbound ERC-721 / ERC-5192 Stills Agent NFT, one per wallet. | [`0x7D21311f43BdaaF1Adbe119f1b82d627dDe2F1C8`](https://basescan.org/address/0x7D21311f43BdaaF1Adbe119f1b82d627dDe2F1C8) | [Sourcify (exact match)](https://repo.sourcify.dev/8453/0x7D21311f43BdaaF1Adbe119f1b82d627dDe2F1C8) · [API](https://sourcify.dev/server/v2/contract/8453/0x7D21311f43BdaaF1Adbe119f1b82d627dDe2F1C8?fields=compilation) | [StillAgents.t.sol](contracts/test/StillAgents.t.sol) |
 | [StillGifts.sol](contracts/src/StillGifts.sol) | Holds project-funded tokenized stocks and pays wallet claims verified by EIP-712 vouchers. | [`0xeC8EAa6E46b640B0E1aFD899BFfc8cf8ef5d94F4`](https://basescan.org/address/0xeC8EAa6E46b640B0E1aFD899BFfc8cf8ef5d94F4) | [Sourcify (exact match)](https://repo.sourcify.dev/8453/0xeC8EAa6E46b640B0E1aFD899BFfc8cf8ef5d94F4) · [API](https://sourcify.dev/server/v2/contract/8453/0xeC8EAa6E46b640B0E1aFD899BFfc8cf8ef5d94F4?fields=compilation) | [StillGifts.t.sol](contracts/test/StillGifts.t.sol) |
 
 ### What these contracts can and cannot do
 
-- **`StillAgents.sol` (`0x7D21…F1C8`):** Mints at most one non-transferable Still Agent per wallet (`tokenId = uint256(uint160(wallet))`). Transfers and approvals always revert (`Soulbound()`). Mint payments (ETH or USDC / EIP-2612 permit) forward atomically to `payee` in the same call, so the contract holds zero balance. Only the holder can call `burn()`. The owner (an operator key held off the API server) can only update prices, `payee`, `mintOpen`, `baseUri`, and two-step ownership — it can never seize, freeze, move, or burn any holder's token.
+- **`StillAgents.sol` (`0x7D21…F1C8`):** Mints at most one non-transferable Stills Agent per wallet (`tokenId = uint256(uint160(wallet))`). Transfers and approvals always revert (`Soulbound()`). Mint payments (ETH or USDC / EIP-2612 permit) forward atomically to `payee` in the same call, so the contract holds zero balance. Only the holder can call `burn()`. The owner (an operator key held off the API server) can only update prices, `payee`, `mintOpen`, `baseUri`, and two-step ownership — it can never seize, freeze, move, or burn any holder's token.
 - **`StillGifts.sol` (`0xeC8E…94F4`):** Holds only project-funded gift inventory — never user deposits or collateral. Each recipient submits their own `claim(...)` transaction with a server-signed EIP-712 voucher (`Gift(wallet, kind, token, amount, deadline)`). Onchain checks enforce a single claim per `(wallet, kind)` bitmask, a per-token `maxAmount` cap, voucher `deadline`, EIP-2 low-`s` signature validation, and reentrancy protection. The owner (operator key held off the API server) can rotate `signer`, update `maxAmount`, pause claims, withdraw unspent project inventory, and transfer ownership in two steps; once claimed, tokens belong exclusively to the recipient.
 
 ### Verify locally with Foundry
@@ -197,10 +197,10 @@ The product name is Miorail; the `@mioagent/*` package namespace remains for com
 | Path | Responsibility |
 | --- | --- |
 | `artifacts/api-server` | Express API, authenticated product routes, the three MCP servers, workers, and reconciliation. |
-| `artifacts/interface` | The Still web app at miorail.xyz, which Coinbase Wallet (formerly Base App) opens in its in-app browser, and Still's Farcaster mini app. |
+| `artifacts/interface` | The Stills web app at miorail.xyz, which Coinbase Wallet (formerly Base App) opens in its in-app browser, and Stills' Farcaster mini app. |
 | `artifacts/miniapp` | Earlier Next.js surface (retired on production; `/app` now redirects to `/`). |
 | `contracts/src`, `contracts/test` | Base Mainnet contracts (`StillAgents.sol`, `StillGifts.sol`) and their Foundry test suites (`contracts/legacy` holds an undeployed historical Sepolia experiment). |
-| `lib/still-engine` | Still's terms, the Mirror engine and its Morpho and Aave arithmetic. |
+| `lib/still-engine` | Stills' terms, the Mirror engine and its Morpho and Aave arithmetic. |
 | `lib/route-domain`, `lib/route-storage` | Versioned contracts, stable hashes, additive persistence, and append-only proof history. |
 | `lib/intent-engine`, `lib/route-engine`, `lib/route-card` | Typed intent, deterministic comparison, and Route Card projection. |
 | `lib/swap-adapters`, `lib/earn-engine` | Provider-neutral swap adapters and Earn comparison. |
@@ -214,7 +214,7 @@ The product name is Miorail; the `@mioagent/*` package namespace remains for com
 | `lib/wallet-actions` | Wallet approval and submission, and ERC-8021 attribution. |
 | `lib/ui`, `lib/api-zod`, `lib/api-client-react` | Shared screens and runtime-validated contracts. |
 
-Which swap, earn and extension integrations are live, and how far each is proven: [docs/PLUGIN_REGISTRY.md](docs/PLUGIN_REGISTRY.md). It predates Still: Still's lending and Spend are described above.
+Which swap, earn and extension integrations are live, and how far each is proven: [docs/PLUGIN_REGISTRY.md](docs/PLUGIN_REGISTRY.md). It predates Stills: Stills' lending and Spend are described above.
 
 ## Contributing and security
 
