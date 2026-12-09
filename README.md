@@ -9,9 +9,9 @@
 - **Verified Stills contracts on Base:** [`StillAgents.sol`](contracts/src/StillAgents.sol) (soulbound Agent NFT), [`StillGifts.sol`](contracts/src/StillGifts.sol) (project-funded tokenized-stock claims, Interest Back and Season 1 prizes), and [`StillCheckIn.sol`](contracts/src/StillCheckIn.sol) (ownerless daily onchain check-in) — all three **exact matches** on Sourcify; see [Stills contracts on Base](#stills-contracts-on-base).
 - **Read the rules first:** [Loan safety](https://miorail.xyz/safety) · the terms as JSON: [`/api/public/still/terms`](https://miorail.xyz/api/public/still/terms)
 - **For assistants & agents:** `https://miorail.xyz/mcp/still` (read-only MCP, no sign-in) · [`/api/x402/intelligence/v1/still/loan-quote`](https://miorail.xyz/api/x402/intelligence/v1/catalog) (x402 paid loan-quote API, `0.002 USDC` on Base)
-- **Licence:** AGPL-3.0-only · **Security bugs:** report them privately, as [SECURITY.md](SECURITY.md) says, never as a public issue
+- **Licence:** [BSL 1.1](LICENSE) for new material · [AGPL-3.0-only](LICENSE-AGPL-3.0) for prior releases · **Security bugs:** report them privately, as [SECURITY.md](SECURITY.md) says, never as a public issue
 
-**Open core.** This repository is Stills' open core: the loan limits, the review and simulation of every loan's calls, the engine that reads a wallet, and Stills' contracts. Newer features run on miorail.xyz first; some are published here later.
+**Public snapshot.** This repository contains released Stills source, verified contracts, and documentation. Current development takes place in a private repository.
 
 Offered only in eligible jurisdictions: not to US persons, and not in the United States, Cuba, Iran, North Korea, Syria, Crimea or the so-called Donetsk and Luhansk People's Republics. A loan creates debt, and its collateral can be liquidated.
 
@@ -237,19 +237,17 @@ Do not use Miorail with funds you cannot afford to lose.
 
 ## Licence
 
-Miorail is free software under the **GNU Affero General Public License v3.0**
-(`AGPL-3.0-only`). See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+New project-owned material first released under the [Business Source License 1.1](LICENSE)
+may be copied, modified, redistributed, and used in non-production as its terms
+permit. Production use of that material, including running a commercial
+service, requires a separate licence until it changes to GPL-3.0-only.
+There is no Additional Use Grant. The Change Date is December 9, 2030,
+subject to the four-year rule in the licence.
 
-The practical consequence, since Miorail is normally run as a network service:
-**if you run a modified Miorail and other people use it over a network, they
-are entitled to your modified source.** Using it privately, or reading and
-learning from the code, carries no such obligation.
-
-The hosted instance at [miorail.xyz](https://miorail.xyz) offers its source in
-the console footer, as §13 requires.
-
-"Miorail" is the project's name, and the licence grants no trademark rights.
-Fork it freely; call your fork something else.
+The source in the [historical public snapshot](https://github.com/mioku50/miorail/tree/96b3d0bc9293dc81e5d41cb43dba37ef80e7636f)
+was released under [AGPL-3.0-only](LICENSE-AGPL-3.0). Those grants still apply.
+Separate file licences, third-party notices, and GitHub's terms also apply.
+The licence grants no rights to use the project name or logos as trademarks. See [NOTICE](NOTICE).
 
 ## Authorship
 

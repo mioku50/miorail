@@ -58,9 +58,5 @@ is not distrust of you; it is the part where a mistake costs somebody money.
 
 ## Licence
 
-Miorail is licensed under the **GNU Affero General Public License v3.0**. By
-contributing you agree that your contribution is licensed under the same terms.
-
-AGPL means that if you run a modified Miorail as a network service, the people
-using it are entitled to your modified source. If that does not suit your use,
-open an issue and say what you are trying to do before writing the code.
+See [LICENSE](LICENSE) and [NOTICE](NOTICE) for currently applicable terms.
+Prior contributions retain their original [AGPL-3.0 terms](LICENSE-AGPL-3.0).
