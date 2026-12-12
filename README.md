@@ -132,10 +132,6 @@ Stills is built on Miorail, which measures tokenized assets on Base before anyon
 
 One rule runs through all of it: **no data, no score.** A measurement that did not happen is never shown as zero, safe, or a recommendation.
 
-On a stock's card the two questions are kept apart: *is there an answer right now* (a router quote is open for about twenty seconds, and past that the card says `Price expired`) and *what that answer costs*, graded against the reviewed slippage policy, so a round trip that returns $0.94 on $1,000 is never drawn in the colour of a good market. Every absence says whose it is: `No cash route found` is the market, `This route source does not cover this token` is Miorail's coverage, `Venue declined to quote` is the venue's own rule, and `Our read failed` is ours. On 2026-09-04, measured at a $1,000 sale into USDC, 10 of the then 13 Coinbase representations held a cash route.
-
-In Coinbase Wallet (formerly Base App), Stills opens as an ordinary web page in the in-app browser, and the wallet the app holds signs in place. Coinbase Wallet's mini apps were retired: the app lists Stills through its Base Dashboard registration, which the page's `base:app_id` names. The manifest at `https://miorail.xyz/.well-known/farcaster.json` is for Farcaster, where it opens `https://miorail.xyz/` as a mini app.
-
 ## Execution boundary
 
 - Miorail never stores a user's private key, signs for the user, or broadcasts a raw transaction from the server.
@@ -169,20 +165,6 @@ Stills maintains only **three small, standalone contracts** on Base Mainnet (`84
 - **`StillGifts.sol` (`0xeC8E…94F4`):** Holds only project-funded gift, Interest Back, and prize inventory — never user deposits or collateral. Each recipient submits their own `claim(...)` transaction with a server-signed EIP-712 voucher (`Gift(wallet, kind, token, amount, deadline)`). Onchain checks enforce a single claim per `(wallet, kind)` bitmask, a per-token `maxAmount` cap, voucher `deadline`, EIP-2 low-`s` signature validation, and reentrancy protection. The owner (operator key held off the API server) can rotate `signer`, update `maxAmount`, pause claims, withdraw unspent project inventory, and transfer ownership in two steps; once claimed, tokens belong exclusively to the recipient.
 - **`StillCheckIn.sol` (`0xDaBd…5494`):** Records at most one check-in per wallet per UTC day (`block.timestamp / 1 days`) and emits `CheckedIn(wallet, day, streak)`. Takes no ETH or tokens, holds no funds, and has no owner, admin, pause switch, or upgrade path. Trailing calldata after the function selector (such as an ERC-8021 Builder Code) is ignored.
 
-### Verify locally with Foundry
-
-```bash
-cd contracts
-forge test --no-match-contract Fork
-```
-
-To also run the Base mainnet USDC permit fork test against live Base state:
-
-```bash
-cd contracts
-BASE_FORK_RPC=<your-base-rpc-url> forge test --match-path test/StillAgentsFork.t.sol
-```
-
 ## Proven on Base mainnet
 
 Swaps have completed owner-verified journeys in both directions, each reconciled into a Route Proof:
@@ -203,32 +185,6 @@ out    43,417 atoms NVDAc (expected 43,435, minimum 43,217)
 ```
 
 One buy, of the primary representation, at ten cents. What it establishes is the chain of custody over the request: the assistant never held a key, never wrote calldata, and never broadcast. Public product metrics, with exact definitions: [miorail.xyz/metrics](https://miorail.xyz/metrics).
-
-## Repository map
-
-The product name is Miorail; the `@mioagent/*` package namespace remains for compatibility.
-
-| Path | Responsibility |
-| --- | --- |
-| `artifacts/api-server` | Express API, authenticated product routes, the three MCP servers, workers, and reconciliation. |
-| `artifacts/interface` | The Stills web app at miorail.xyz, which Coinbase Wallet (formerly Base App) opens in its in-app browser, and Stills' Farcaster mini app. |
-| `artifacts/miniapp` | Earlier Next.js surface (retired on production; `/app` now redirects to `/`). |
-| `contracts/src`, `contracts/test` | Base Mainnet contracts (`StillAgents.sol`, `StillGifts.sol`, `StillCheckIn.sol`) and their Foundry test suites (`contracts/legacy` holds an undeployed historical Sepolia experiment). |
-| `lib/still-engine` | Stills' terms, the Mirror engine and its Morpho and Aave arithmetic. |
-| `lib/route-domain`, `lib/route-storage` | Versioned contracts, stable hashes, additive persistence, and append-only proof history. |
-| `lib/intent-engine`, `lib/route-engine`, `lib/route-card` | Typed intent, deterministic comparison, and Route Card projection. |
-| `lib/swap-adapters`, `lib/earn-engine` | Provider-neutral swap adapters and Earn comparison. |
-| `lib/security`, `lib/transaction-composer` | Safety Kernel and exact unsigned Blueprint construction. |
-| `lib/route-proof`, `lib/proof-verifier` | Expected-versus-actual reconciliation and independent integrity verification. |
-| `lib/opportunity-rail`, `lib/b20-control` | B20 measurement, controls, project claims, and Fundamental Intelligence. |
-| `lib/rwa-market-reality`, `lib/rwa-issuer`, `lib/rwa-dossier` | Tokenized-stock identity, per-issuer adapters, market-reality comparison, use-and-access evidence, and the address dossier. |
-| `lib/commerce-engine` | Bitrefill's catalogue and invoices, for Spend. |
-| `lib/mcp`, `lib/tools` | Wallet MCP transport, classification, and constrained execution. |
-| `lib/x402-gateway`, `lib/paid-intelligence`, `lib/intelligence-budget` | Paid evidence, reservations, charging, and reconciliation. |
-| `lib/wallet-actions` | Wallet approval and submission, and ERC-8021 attribution. |
-| `lib/ui`, `lib/api-zod`, `lib/api-client-react` | Shared screens and runtime-validated contracts. |
-
-Which swap, earn and extension integrations are live, and how far each is proven: [docs/PLUGIN_REGISTRY.md](docs/PLUGIN_REGISTRY.md). It predates Stills: Stills' lending and Spend are described above.
 
 ## Contributing and security
 
