@@ -137,6 +137,14 @@ coverage: if `headline.complete` is false, a known amount means **at least**
 that amount, null stays unknown, and `chain_unavailable` is a failed read,
 never an empty wallet. It prepares nothing.
 
+`miorail_get_my_interest_back` reads what this wallet can take back this week
+and gives its Assets link. Stills pays your interest back on loans through
+Stills, up to $0.50 a week per wallet while its pool lasts. Aave or Morpho still
+charge interest, collateral can be liquidated, and claims are not offered to
+US persons. Open `claimUrl` signed in with the connected wallet to sign
+**Claim your %**. The Mirror tool includes the same read as `interestBack`,
+with `null` for a failed read.
+
 Four tools each return the same five-minute, wallet-bound review link the page
 opens, never a call:
 
@@ -148,7 +156,10 @@ opens, never a call:
   from USDC already in the wallet, with no loan;
 - `miorail_prepare_still_repay` links an exact repayment, or all of it up to a
   bound the person named, and with `returnCollateral` the loan's collateral
-  comes back to the wallet in the same review.
+  left after repayment comes back to the wallet in the same review. For a stock
+  loan on Aave V4, set `fromCollateral: true` only if the person asks to repay
+  from their stock. Stills sells just enough stock through KyberSwap in one
+  wallet-signed transaction, and any USDC left stays in the wallet.
 
 The email and a top-up's number go to Bitrefill only, and no tool answer
 repeats them. The page a purchase link opens shows the person where Bitrefill
