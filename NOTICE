@@ -1,12 +1,14 @@
 Miorail
 Copyright (c) 2026 mioku50
 
-New project-owned material first released under Business Source License
-1.1 is covered by LICENSE. The previously released source in the public
-snapshot at commit 96b3d0bc9293dc81e5d41cb43dba37ef80e7636f
-retains its GNU Affero General Public License v3.0 grants. The full text
-is preserved in LICENSE-AGPL-3.0. Deployed contract source and files with
-separate licence notices retain their applicable terms.
+All rights are reserved for project-owned material in this repository that
+has no separate or earlier licence. See LICENSE. The source in the public
+snapshot at commit 96b3d0bc9293dc81e5d41cb43dba37ef80e7636f retains its
+GNU Affero General Public License v3.0 grants; the full text is preserved
+in LICENSE-AGPL-3.0. Files published under the Business Source License 1.1
+from 2026-12-09 to 2026-12-12 keep that licence for those versions only.
+Deployed contract source and files with separate licence notices retain
+their applicable terms.
 
 --------------------------------------------------------------------------
 Third-party material

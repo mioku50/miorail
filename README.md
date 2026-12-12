@@ -9,7 +9,7 @@
 - **Verified Stills contracts on Base:** [`StillAgents.sol`](contracts/src/StillAgents.sol) (soulbound Agent NFT), [`StillGifts.sol`](contracts/src/StillGifts.sol) (project-funded tokenized-stock claims, Interest Back and Season 1 prizes), and [`StillCheckIn.sol`](contracts/src/StillCheckIn.sol) (ownerless daily onchain check-in) — all three **exact matches** on Sourcify; see [Stills contracts on Base](#stills-contracts-on-base).
 - **Read the rules first:** [Loan safety](https://miorail.xyz/safety) · the terms as JSON: [`/api/public/still/terms`](https://miorail.xyz/api/public/still/terms)
 - **For assistants & agents:** `https://miorail.xyz/mcp/still` (read-only MCP, no sign-in) · [`/api/x402/intelligence/v1/still/loan-quote`](https://miorail.xyz/api/x402/intelligence/v1/catalog) (x402 paid loan-quote API, `0.002 USDC` on Base)
-- **Licence:** [BSL 1.1](LICENSE) for new material · [AGPL-3.0-only](LICENSE-AGPL-3.0) for prior releases · **Security bugs:** report them privately, as [SECURITY.md](SECURITY.md) says, never as a public issue
+- **Licence:** [all rights reserved](LICENSE): no copying or reuse without written permission; only the [2026-12-09 snapshot](https://github.com/mioku50/miorail/tree/96b3d0bc9293dc81e5d41cb43dba37ef80e7636f) stays [AGPL-3.0-only](LICENSE-AGPL-3.0) · **Security bugs:** report them privately, as [SECURITY.md](SECURITY.md) says, never as a public issue
 
 **Public snapshot.** This repository contains released Stills source, verified contracts, and documentation. Current development takes place in a private repository.
 
@@ -34,17 +34,24 @@ Stills server ── reads Base at one block, prepares and reviews unsigned loan
 ```
 
 - **Home** reads the wallet at one Base block and says, in dollars, how much it could borrow and how much cushion its loans have. A read that failed is called unread, never shown as zero.
-- **Get money** (`/borrow`) takes the collateral and the amount you choose, shows the estimated weekly interest cost at the current variable rate and the estimated liquidation price before signing, prepares the exact calls, simulates them, and enforces Stills' limit on the server before your wallet opens.
+- **Get money** (`/borrow`) takes the collateral and the amount you choose, shows the estimated weekly interest cost at the current variable rate and the estimated liquidation price before signing, prepares the exact calls, simulates them, and enforces Stills' limit on the server before your wallet opens. With a stock already deposited on Aave V4, it can also **buy more of that stock with the loan**, in one transaction ([what's new](#whats-new-december-2026)).
 - **Interest Back** tracks the interest accruing on loans opened through Stills — Aave V4 or Morpho Blue still charge variable interest, and Stills pays that interest back weekly up to the per-wallet cap, claimed onchain by the borrower's own wallet through [`StillGifts.sol`](contracts/src/StillGifts.sol), while its pool lasts.
-- **Repay** (`/repay`) pays an exact amount or all of it, and can take the collateral back in the same review. On Aave V4 tokenized-stock loans with enough collateral headroom, a batch-capable wallet (Base Account, Coinbase Smart Wallet, MetaMask, or OKX Wallet) can also **repay from collateral** in one atomic batch — withdrawing only the shares needed, swapping them to USDC through a decoded and simulated route, repaying the debt, and returning remaining shares without holding upfront USDC.
+- **Repay** (`/repay`) pays an exact amount or all of it, and can take the collateral back in the same review. On Aave V4 tokenized-stock loans with enough collateral headroom, a batch-capable wallet (Base Account, Coinbase Smart Wallet, MetaMask, or OKX Wallet) can also **repay from the stock itself**, with no USDC in the wallet, in one transaction ([what's new](#whats-new-december-2026)).
 - **Spend & Loops** (`/spend`) shows what a loan could pay for at Bitrefill (eSIMs, phone top-ups, gift cards, and Kids & toys), priced in USDC, and pays one invoice of up to 210 USDC: with a loan in the same transaction (or in steps, for a wallet that cannot batch calls), or from USDC already in the wallet. **Loops** pair a loan against a company's tokenized stock with a Bitrefill card from that same company in one flow (`AAPLc` / Apple, `AMZNc` / Amazon, `GOOGLc` / Google Play, `METAc` / Meta Quest, `MSFTc` / Xbox — not affiliated with those companies).
-- **Agent** (`/agent`) answers questions about your own wallet. A what-if ("what if NVDA falls 30%?") is the engine's arithmetic, not a model's guess. It never signs or sends. A wallet can also mint one soulbound Stills Agent NFT on Base ([`StillAgents.sol`](contracts/src/StillAgents.sol)) and connect its own Telegram bot, which answers the same questions with the same engine, links straight to Stills' review screen (including loan repayments and collateral returns), plays interactive **Call the Reopen** rounds, sends daily Season 1 check-in cards, and carries Stills' notices about that wallet.
+- **Agent** (`/agent`) answers questions about your own wallet. A what-if ("what if NVDA falls 30%?") is the engine's arithmetic, not a model's guess. It never signs or sends. A wallet can also mint one soulbound Stills Agent NFT on Base ([`StillAgents.sol`](contracts/src/StillAgents.sol)) and connect its own Telegram bot, which answers the same questions with the same engine, links straight to Stills' review screen (including loan repayments and collateral returns), plays interactive **Call the Reopen** rounds, sends a Season 1 summary on Mondays and Thursdays, and carries Stills' notices about that wallet.
 - **Stills Gifts & Season 1** (`/gifts`) distributes project-funded pieces of tokenized stocks for real actions on Stills and runs Season 1 with daily onchain check-ins through [`StillCheckIn.sol`](contracts/src/StillCheckIn.sol), with gifts and prizes claimed onchain by the recipient's own wallet through [`StillGifts.sol`](contracts/src/StillGifts.sol) using server-signed EIP-712 vouchers.
-- **Alerts:** a connected Telegram chat is told when a loan's margin falls below 37.5%, below 20%, and when it can be liquidated, and can subscribe to custom tokenized-stock price alerts.
+- **Alerts:** a connected Telegram chat is told when a loan's margin falls below 37.5%, below 20%, and when it can be liquidated. With an Agent Pass, the wallet's own bot also sends price alerts for supported Coinbase stocks (`/alerts`).
 
 Your own wallet signs every step: Base Account, Coinbase Wallet, OKX Wallet, MetaMask, Rabby, or any wallet through WalletConnect. A wallet that cannot send a batch gets a loan, standard repayment, or Spend payment in steps, one transaction each, and the server reads each landed step from Base before it asks for the next (repaying directly from collateral requires an atomic batch). Stills adds no fee to a loan or a repayment, and every Stills transaction carries its ERC-8021 Builder Code (`bc_z2uuo4dt`).
 
 A shared link previews as its own card: `/w/<wallet>` as that wallet's check, and a confirmed purchase as the product, its price, the collateral and the protocol, never the wallet.
+
+## What's new (December 2026)
+
+- **Repay from your stock** (2026-12-12). A loan against a tokenized stock on Aave V4 can be repaid with no USDC in the wallet. In one transaction the wallet withdraws just enough of the deposited stock, sells it on KyberSwap with the minimum USDC written into the router's own call, repays, and clears every approval it gave; with Repay all it can take the rest of the stock back as well. Any USDC left over stays in the wallet. It takes a wallet that sends one batch: Coinbase's Base Account (Coinbase Smart Wallet), MetaMask with its smart account, or OKX Wallet. The first live repayment confirmed on Base on 2026-12-12.
+- **Buy more with a loan** (2026-12-12). With a stock already deposited on Aave V4, Get money can borrow USDC, buy more of the same stock on KyberSwap and deposit the minimum the router guarantees, in one transaction; anything bought above that minimum stays in the wallet. The limit is Stills' normal limit, measured *before* the purchase, so the position grows to about 1.4× at most: one round, never a loop. It is open only while the U.S. stock market is, and the review shows the yearly cost and what a 30% fall would do to the stake.
+- **Every batch wallet, read to the end.** OKX Wallet's EIP-7702 batches are decoded and confirmed onchain like Base Account's and MetaMask's, including the transaction in which the wallet moves the account's delegation. A wallet that sends one transaction at a time hears before any review what it can and cannot do.
+- **Assistants know it too.** The private MCP (1.19.0) prepares a repayment from stock (`fromCollateral`), Claude draws that review as Stills' card, and the Agent understands "repay my loan", "give my collateral back" and "close my loan", in English and Russian.
 
 ## How Stills sets a limit
 
@@ -237,17 +244,19 @@ Do not use Miorail with funds you cannot afford to lose.
 
 ## Licence
 
-New project-owned material first released under the [Business Source License 1.1](LICENSE)
-may be copied, modified, redistributed, and used in non-production as its terms
-permit. Production use of that material, including running a commercial
-service, requires a separate licence until it changes to GPL-3.0-only.
-There is no Additional Use Grant. The Change Date is December 9, 2030,
-subject to the four-year rule in the licence.
+All rights are reserved for the project-owned material in this repository
+that has no separate or earlier licence. Using, copying, modifying,
+distributing or commercially exploiting it, or building on it, requires
+prior written permission, except as permitted by law. GitHub's Terms of
+Service let any GitHub user view and fork a public repository on GitHub;
+they grant nothing beyond that. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-The source in the [historical public snapshot](https://github.com/mioku50/miorail/tree/96b3d0bc9293dc81e5d41cb43dba37ef80e7636f)
-was released under [AGPL-3.0-only](LICENSE-AGPL-3.0). Those grants still apply.
-Separate file licences, third-party notices, and GitHub's terms also apply.
-The licence grants no rights to use the project name or logos as trademarks. See [NOTICE](NOTICE).
+Earlier grants stay with the versions they were made for: the source in the
+[public snapshot of 2026-12-09](https://github.com/mioku50/miorail/tree/96b3d0bc9293dc81e5d41cb43dba37ef80e7636f)
+under [AGPL-3.0-only](LICENSE-AGPL-3.0), and the files published under the
+Business Source License 1.1 from 2026-12-09 to 2026-12-12. Deployed contract
+source and third-party material keep their own licences. The project name and
+logos are not licensed.
 
 ## Authorship
 
